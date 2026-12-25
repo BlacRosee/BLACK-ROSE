@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>BLACK ROSE — Digital Craft</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#080808;--panel:#111;--white:#f4f4f4;
+ --muted:#888;--line:#292929;
+ --silver:#ccc;--ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Manrope,Arial,sans-serif;overflow-x:hidden;
+}
+body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ z-index:20;opacity:.1;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.shell{width:min(1200px,calc(100% - 48px));margin:auto}
+.mono{font:10px "DM Mono",monospace;letter-spacing:.15em;color:#888;text-transform:uppercase}
+#progress{height:2px;position:fixed;top:0;left:0;width:0;background:#eee;z-index:100}
+header{
+ position:fixed;top:0;left:0;right:0;height:76px;
+ z-index:50;border-bottom:1px solid transparent;
+ transition:.4s;backdrop-filter:blur(0)
+}
+header.scrolled{
+ height:66px;background:#080808d9;
+ border-color:var(--line);backdrop-filter:blur(18px)
+}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:13px;letter-spacing:.22em;display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:23px;height:23px;border:1px solid #bbb;
+ border-radius:50%;position:relative
+}
+.brand-icon:before,.brand-icon:after{
+ content:"";position:absolute;width:8px;height:13px;
+ border:1px solid white;border-radius:100% 0 100% 0;
+ left:6px;top:4px;transform:rotate(-35deg)
+}
+.brand-icon:after{transform:rotate(145deg)}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font:10px "DM Mono";color:#999;letter-spacing:.12em;text-transform:uppercase}
+.nav-links a:hover{color:white}
+.nav-right{display:flex;gap:12px;align-items:center}
+.lang,.menu{
+ background:none;color:white;border:1px solid var(--line);
+ padding:9px 13px;border-radius:30px;cursor:pointer;font-size:10px
+}
+.menu{display:none;font-size:20px}
+.hero{
+ min-height:850px;height:100svh;max-height:1050px;
+ display:flex;align-items:center;position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero-copy{position:relative;z-index:3}
+.kicker{margin-bottom:35px}
+h1{
+ font-size:clamp(65px,9vw,125px);line-height:.84;
+ letter-spacing:-.09em;font-weight:500;margin:0
+}
+h1 span{display:block;color:#777}
+.hero-desc{
+ max-width:410px;font-size:14px;line-height:1.9;
+ color:#999;margin:32px 0
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+ padding:16px 21px;border:1px solid #444;
+ display:inline-flex;align-items:center;gap:25px;
+ font:10px "DM Mono";letter-spacing:.1em;
+ text-transform:uppercase;transition:.35s;cursor:pointer
+}
+.btn.primary{background:#eee;color:#080808;border-color:#eee}
+.btn:hover{transform:translateY(-4px);border-color:#fff}
+.hero-art{
+ height:650px;display:grid;place-items:center;
+ position:relative;perspective:1000px
+}
+.rose{
+ width:min(580px,52vw);aspect-ratio:1;
+ position:relative;z-index:2;
+ animation:float 8s ease-in-out infinite;
+ filter:drop-shadow(0 40px 45px #000)
+}
+.rose svg{width:100%;height:100%;overflow:visible}
+.aura{
+ position:absolute;width:75%;height:75%;border-radius:50%;
+ background:radial-gradient(circle,#aaa2,transparent 68%);
+ filter:blur(40px)
+}
+.orbit{
+ position:absolute;width:95%;height:35%;
+ border:1px solid #ffffff22;border-radius:50%;
+ transform:rotate(-28deg);animation:orbit 24s linear infinite
+}
+.orbit.two{width:75%;height:25%;transform:rotate(50deg);animation-direction:reverse}
+.orbit:after{
+ content:"";position:absolute;top:8%;left:18%;
+ width:5px;height:5px;background:white;border-radius:50%;
+ box-shadow:0 0 15px white
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-17px) rotate(2deg)}
+}
+@keyframes orbit{to{transform:rotate(332deg)}}
+.hero-index{position:absolute;right:0;bottom:70px;writing-mode:vertical-rl}
+.hero-bottom{
+ position:absolute;bottom:30px;left:50%;
+ transform:translateX(-50%);white-space:nowrap
+}
+.marquee{
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:20px 0;overflow:hidden;color:#888
+}
+.marquee-track{
+ display:flex;width:max-content;
+ animation:marquee 35s linear infinite
+}
+.marquee span{font:11px "DM Mono";letter-spacing:.2em;padding:0 35px}
+.marquee b{color:#eee;margin-left:20px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:125px 0}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:30px;margin-bottom:55px
+}
+.section-head h2{
+ font-size:clamp(43px,7vw,85px);
+ letter-spacing:-.075em;line-height:.98;font-weight:500;margin:18px 0 0
+}
+.section-head p{max-width:320px;color:#888;font-size:13px;line-height:1.9}
+.about-grid{
+ display:grid;grid-template-columns:.8fr 1.2fr;
+ gap:12%;align-items:center
+}
+.stamp{
+ min-height:300px;border:1px solid var(--line);
+ display:grid;place-items:center;position:relative;
+ background:radial-gradient(circle,#252525,#090909 70%)
+}
+.stamp-circle{
+ width:185px;height:185px;border:1px solid #777;
+ border-radius:50%;display:grid;place-items:center;
+ position:relative;font-size:40px;letter-spacing:-.1em
+}
+.stamp-circle:before,.stamp-circle:after{
+ content:"";position:absolute;inset:14px;
+ border:1px solid #555;border-radius:50%
+}
+.stamp-circle:after{inset:28px;border-style:dashed}
+.stamp-caption{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between}
+.about-copy h3{
+ font-size:clamp(30px,4vw,47px);line-height:1.2;
+ font-weight:400;letter-spacing:-.05em
+}
+.about-copy h3 em{color:#777;font-style:normal}
+.about-copy p{color:#999;font-size:14px;line-height:2}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ margin-top:35px;padding-top:24px;border-top:1px solid var(--line)
+}
+.stat strong{font-size:27px;font-weight:400;display:block}
+.stat span{font:9px "DM Mono";color:#777;letter-spacing:.1em}
+.services{background:linear-gradient(#0a0a0a,#101010,#080808)}
+.service-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ border-left:1px solid var(--line);border-top:1px solid var(--line)
+}
+.service{
+ min-height:275px;padding:32px;
+ border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+ position:relative;overflow:hidden;transition:.4s
+}
+.service:hover{background:#171717}
+.service-top{display:flex;justify-content:space-between}
+.service-no{font:10px "DM Mono";color:#777}
+.service-icon{
+ width:43px;height:43px;border:1px solid #444;
+ border-radius:50%;display:grid;place-items:center;font-size:18px
+}
+.service h3{font-size:26px;font-weight:500;margin:45px 0 12px;letter-spacing:-.05em}
+.service p{font-size:13px;color:#888;line-height:1.9;max-width:450px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tags span{font:9px "DM Mono";padding:7px 9px;border:1px solid #303030;color:#999}
+.process-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ border-top:1px solid var(--line);border-bottom:1px solid var(--line)
+}
+.step{padding:25px 20px 30px 0;border-right:1px solid var(--line);margin-right:20px}
+.step:last-child{border:0}
+.step h3{font-size:21px;font-weight:500;margin-top:45px}
+.step p{font-size:12px;line-height:1.9;color:#888}
+.contact-panel{
+ display:grid;grid-template-columns:1fr 1fr;
+ border:1px solid var(--line);
+ background:linear-gradient(130deg,#171717,#090909)
+}
+.contact-intro,.contact-form{padding:55px 45px}
+.contact-intro h2{font-size:clamp(45px,6vw,72px);line-height:.98;letter-spacing:-.08em;font-weight:400}
+.contact-intro p{color:#999;font-size:13px;line-height:1.9;max-width:340px}
+.contact-form{border-left:1px solid var(--line)}
+.field{margin-bottom:24px}
+.field label{display:block;font:10px "DM Mono";color:#888;letter-spacing:.1em;margin-bottom:10px}
+.field input,.field textarea,.field select{
+ width:100%;background:transparent;color:white;
+ border:0;border-bottom:1px solid #444;padding:12px 0;
+ outline:none;font-size:13px;border-radius:0
+}
+.field textarea{min-height:75px;resize:vertical}
+.field select option{background:#111}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:white}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.form-note{font:9px "DM Mono";color:#777;max-width:170px;line-height:1.6}
+.status{font:10px "DM Mono";color:#ccc;margin-top:15px;min-height:18px}
+footer{padding:30px 0;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-links{display:flex;gap:22px}
+.footer-links a{font:9px "DM Mono";color:#888}
+.reveal{
+ opacity:0;transform:translateY(25px);
+ transition:opacity .8s var(--ease),transform .8s var(--ease)
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay{transition-delay:.15s}
+@media(max-width:850px){
+ .hero{height:auto;min-height:0;padding:140px 0 100px}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-art{height:450px;grid-row:1}
+ .rose{width:min(480px,85vw)}
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .contact-panel{grid-template-columns:1fr}
+ .contact-form{border-left:0;border-top:1px solid var(--line)}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .step:nth-child(2){border-right:0}
+ .step:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ .shell{width:calc(100% - 36px)}
+ .nav-links{
+  display:none;position:absolute;top:65px;left:0;right:0;
+  background:#080808;padding:25px;flex-direction:column;
+  border-bottom:1px solid var(--line)
+ }
+ .nav-links.open{display:flex}
+ .menu{display:block}
+ .hero-art{height:330px}
+ h1{font-size:clamp(60px,17vw,90px)}
+ .section{padding:85px 0}
+ .section-head{display:block}
+ .section-head p{margin-top:20px}
+ .service-grid{grid-template-columns:1fr}
+ .service{padding:25px}
+ .step{margin-right:12px;padding:20px 10px 20px 0}
+ .step h3{font-size:18px}
+ .contact-intro,.contact-form{padding:35px 24px}
+ .form-foot,.footer-row{align-items:flex-start;flex-direction:column}
+ .footer-links{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* BLACK ROSE MOTION UPGRADE START */
+
+html { scroll-behavior: smooth; }
+
+body {
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(190,200,215,.07), transparent 38%),
+    radial-gradient(ellipse at 80% 75%, rgba(255,255,255,.035), transparent 40%);
+  animation: brAmbient 18s ease-in-out infinite alternate;
+}
+
+@keyframes brAmbient {
+  from { transform: translate3d(-1%, -1%, 0) scale(1); }
+  to { transform: translate3d(2%, 2%, 0) scale(1.12); }
+}
+
+/* Rose movement */
+.rose, .rose-wrap, .hero-rose {
+  transform-origin: center;
+  animation: brRoseFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes brRoseFloat {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+.rose svg, .rose-wrap svg, .hero-rose svg {
+  filter: drop-shadow(0 16px 35px rgba(220,225,235,.16));
+  animation: brChromeGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes brChromeGlow {
+  from { filter: drop-shadow(0 10px 24px rgba(210,220,235,.12)); }
+  to { filter: drop-shadow(0 18px 48px rgba(235,240,255,.28)); }
+}
+
+/* Orbit */
+.orbit, .orbit-ring {
+  transform-origin: center;
+  animation: brOrbit 28s linear infinite;
+}
+
+@keyframes brOrbit {
+  to { transform: rotate(360deg); }
+}
+
+/* Metallic cards */
+.service-card, .process-card, [class*="card"] {
+  transition:
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+.service-card:hover, .process-card:hover {
+  border-color: rgba(230,235,245,.4);
+  box-shadow: 0 25px 65px rgba(0,0,0,.35);
+}
+
+/* Button shine */
+button, .btn, a.button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+button::after, .btn::after, a.button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 55%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  transition: left .7s ease;
+  pointer-events: none;
+}
+
+button:hover::after, .btn:hover::after, a.button:hover::after {
+  left: 150%;
+}
+
+button:hover, .btn:hover, a.button:hover {
+  transform: translateY(-3px);
+}
+
+/* Navigation underline */
+nav a { position: relative; }
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: #e5e5e5;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .4s ease;
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reveal animation */
+.br-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1);
+}
+
+.br-reveal.br-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mouse light */
+.br-mouse-light {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle, rgba(220,225,235,.075), transparent 70%);
+  left: -500px;
+  top: -500px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .br-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .br-mouse-light { display: none; }
+}
+
+/* BLACK ROSE MOTION UPGRADE END */
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header id="header">
+ <div class="shell nav">
+  <a class="brand" href="#home"><span class="brand-icon"></span>BLACK ROSE</a>
+  <nav class="nav-links" id="nav">
+   <a href="#about" data-en="ABOUT" data-fa="درباره ما">ABOUT</a>
+   <a href="#services" data-en="SERVICES" data-fa="خدمات">SERVICES</a>
+   <a href="#process" data-en="PROCESS" data-fa="فرآیند">PROCESS</a>
+   <a href="#contact" data-en="CONTACT" data-fa="تماس">CONTACT</a>
+  </nav>
+  <div class="nav-right">
+   <button class="lang" id="lang">FA / EN</button>
+   <button class="menu" id="menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="shell hero-grid">
+  <div class="hero-copy">
+   <div class="mono kicker" data-en="INDEPENDENT DIGITAL STUDIO · 2026" data-fa="استودیوی مستقل دیجیتال · ۲۰۲۶">INDEPENDENT DIGITAL STUDIO · 2026</div>
+   <h1 data-en-html="Digital craft.<span>Refined.</span>" data-fa-html="هنر دیجیتال.<span>با ظرافت.</span>">Digital craft.<span>Refined.</span></h1>
+   <p class="hero-desc" data-en="We shape thoughtful digital experiences, build reliable systems and turn complex ideas into clear, purposeful products." data-fa="ما تجربه‌های دیجیتال سنجیده طراحی می‌کنیم، سیستم‌های قابل اعتماد می‌سازیم و ایده‌های پیچیده را به محصولات کاربردی تبدیل می‌کنیم.">We shape thoughtful digital experiences, build reliable systems and turn complex ideas into clear, purposeful products.</p>
+   <div class="actions">
+    <a class="btn primary" href="#services"><span data-en="EXPLORE SERVICES" data-fa="مشاهده خدمات">EXPLORE SERVICES</span> ↗</a>
+    <a class="btn" href="#contact"><span data-en="START A CONVERSATION" data-fa="شروع گفتگو">START A CONVERSATION</span> ↗</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="aura"></div><div class="orbit"></div><div class="orbit two"></div>
+   <div class="rose" id="rose">
+    <svg viewBox="0 0 600 600" role="img" aria-label="Chrome rose sculpture">
+     <defs>
+      <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+       <stop stop-color="#292929"/><stop offset=".18" stop-color="#fff"/>
+       <stop offset=".34" stop-color="#555"/><stop offset=".52" stop-color="#eee"/>
+       <stop offset=".72" stop-color="#444"/><stop offset="1" stop-color="#171717"/>
+      </linearGradient>
+      <linearGradient id="petal" x1="0" y1="0" x2=".8" y2="1">
+       <stop stop-color="#111"/><stop offset=".2" stop-color="#eee"/>
+       <stop offset=".4" stop-color="#666"/><stop offset=".58" stop-color="#fff"/>
+       <stop offset=".8" stop-color="#555"/><stop offset="1" stop-color="#111"/>
+      </linearGradient>
+      <radialGradient id="core">
+       <stop stop-color="#fff"/><stop offset=".3" stop-color="#777"/>
+       <stop offset=".65" stop-color="#eee"/><stop offset="1" stop-color="#111"/>
+      </radialGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+     </defs>
+     <ellipse cx="300" cy="485" rx="125" ry="25" fill="#000" opacity=".8" filter="url(#blur)"/>
+     <g transform="translate(300 275)" stroke="#eee" stroke-opacity=".55" stroke-width="2.5">
+      <path d="M-7 32C-135 35-205-66-139-159-87-232 8-208 33-127-17-155-63-132-72-86-81-45-45-8-7 32Z" fill="url(#petal)"/>
+      <path d="M8 32C-8-92 59-216 161-178 245-147 223-47 151-11 164-72 120-111 79-92 42-75 32-17 8 32Z" fill="url(#chrome)"/>
+      <path d="M13 25C108-55 235-38 238 57 240 137 151 174 91 119 149 113 169 68 141 35 113 5 54 15 13 25Z" fill="url(#petal)"/>
+      <path d="M-5 34C74 122 39 243-57 230-143 217-159 126-99 76-112 139-67 164-31 139 2 116 5 68-5 34Z" fill="url(#chrome)"/>
+      <path d="M-18 25C-115 119-236 76-214-14-196-91-109-112-64-48-120-67-151-29-129 9-110 43-58 43-18 25Z" fill="url(#petal)"/>
+      <path d="M-10 15C-89-38-70-143 3-157 73-169 104-94 66-48 65-91 22-104 2-77-18-51-1-13-10 15Z" fill="url(#chrome)"/>
+      <path d="M0 10C40-84 142-75 151-8 160 56 93 86 55 47 99 48 110 10 84-9 60-27 25-4 0 10Z" fill="url(#petal)"/>
+      <path d="M-7 18C54 70 29 155-31 154-88 153-104 91-62 60-69 99-35 112-15 91 4 71-7 42-7 18Z" fill="url(#chrome)"/>
+      <path d="M-18 12C-86 49-151-3-116-58-88-101-32-83-23-42-52-69-84-48-72-19-63 2-36 7-18 12Z" fill="url(#petal)"/>
+      <path d="M-12 8C-36-52 14-101 59-73 99-49 77 5 37 15 59-15 40-38 19-32 0-26-3-1-12 8Z" fill="url(#chrome)"/>
+      <path d="M-6 7C25-19 65 4 52 34 42 57 9 50 2 31 22 39 34 25 25 14 18 5 3 12-6 7Z" fill="url(#core)"/>
+     </g>
+     <path d="M302 310C295 376 320 423 296 492" fill="none" stroke="url(#chrome)" stroke-width="12" stroke-linecap="round"/>
+     <path d="M303 386C247 327 178 348 177 397 222 431 270 420 303 386Z" fill="url(#petal)" stroke="#ddd" stroke-width="3"/>
+     <path d="M301 438C352 382 419 393 430 439 392 482 337 473 301 438Z" fill="url(#chrome)" stroke="#ddd" stroke-width="3"/>
+     <path d="M184 397Q247 386 301 386M430 439Q362 430 301 438" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+    </svg>
+   </div>
+   <div class="hero-index mono">OBJECT Nº 001 — CHROME BLOOM</div>
+  </div>
+ </div>
+ <div class="hero-bottom mono">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<div class="marquee"><div class="marquee-track">
+ <span>DIGITAL DESIGN <b>✳</b></span><span>CREATIVE DEVELOPMENT <b>✳</b></span><span>INTELLIGENT AUTOMATION <b>✳</b></span><span>DIGITAL TOOLS <b>✳</b></span>
+ <span>DIGITAL DESIGN <b>✳</b></span><span>CREATIVE DEVELOPMENT <b>✳</b></span><span>INTELLIGENT AUTOMATION <b>✳</b></span><span>DIGITAL TOOLS <b>✳</b></span>
+</div></div>
+
+<section class="section" id="about">
+ <div class="shell">
+  <div class="section-head reveal">
+   <div><div class="mono">01 / THE STUDIO</div><h2>Quietly bold.<br><span style="color:#777">Precisely built.</span></h2></div>
+   <p>A focused approach to digital work — where clarity, detail and performance matter equally.</p>
+  </div>
+  <div class="about-grid">
+   <div class="stamp reveal"><div class="stamp-circle">BR.</div><div class="stamp-caption mono"><span>BLACK ROSE</span><span>EST. 2026</span></div></div>
+   <div class="about-copy reveal delay">
+    <h3>Technology should feel <em>effortless.</em> The work behind it should never be.</h3>
+    <p>BLACK ROSE is an independent digital studio exploring the intersection of design, code and intelligent automation. We care about considered interfaces, dependable engineering and small details that make a product feel complete.</p>
+    <div class="stats">
+     <div class="stat"><strong>01—04</strong><span>CORE DISCIPLINES</span></div>
+     <div class="stat"><strong>100%</strong><span>DETAIL FOCUSED</span></div>
+     <div class="stat"><strong>∞</strong><span>ROOM TO REFINE</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section services" id="services">
+ <div class="shell">
+  <div class="section-head reveal">
+   <div><div class="mono">02 / WHAT WE DO</div><h2>Made with<br><span style="color:#777">intention.</span></h2></div>
+   <p>From the first sketch to the final interaction, every part has a reason to exist.</p>
+  </div>
+  <div class="service-grid">
+   <article class="service reveal">
+    <div class="service-top"><span class="service-no">01 / DESIGN</span><span class="service-icon">◇</span></div>
+    <h3>Web Design & UI/UX</h3>
+    <p>Distinctive interfaces shaped around your audience, goals and identity. Clear hierarchy, thoughtful responsive layouts and polished interaction details.</p>
+    <div class="tags"><span>INTERFACE SYSTEMS</span><span>RESPONSIVE DESIGN</span><span>PROTOTYPING</span></div>
+   </article>
+   <article class="service reveal delay">
+    <div class="service-top"><span class="service-no">02 / ENGINEERING</span><span class="service-icon">⌘</span></div>
+    <h3>Web Development</h3>
+    <p>Fast, maintainable websites and web experiences built with clean structure, accessibility and performance in mind.</p>
+    <div class="tags"><span>FRONT-END</span><span>CUSTOM BUILDS</span><span>OPTIMIZATION</span></div>
+   </article>
+   <article class="service reveal">
+    <div class="service-top"><span class="service-no">03 / AUTOMATION</span><span class="service-icon">⌁</span></div>
+    <h3>Bots & Automation</h3>
+    <p>Useful chatbots and automated workflows that reduce repetitive tasks, organize information and make digital services easier to use.</p>
+    <div class="tags"><span>CHATBOTS</span><span>WORKFLOW LOGIC</span><span>INTEGRATIONS</span></div>
+   </article>
+   <article class="service reveal delay">
+    <div class="service-top"><span class="service-no">04 / DIGITAL TOOLS</span><span class="service-icon">▤</span></div>
+    <h3>Digital Tools</h3>
+    <p>Purpose-built utilities, dashboards and small web applications that solve specific problems with simple, focused experiences.</p>
+    <div class="tags"><span>WEB APPS</span><span>DASHBOARDS</span><span>UTILITIES</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="process">
+ <div class="shell">
+  <div class="section-head reveal">
+   <div><div class="mono">03 / HOW WE WORK</div><h2>A clear path<br><span style="color:#777">to better work.</span></h2></div>
+   <p>Good outcomes come from clear communication, deliberate decisions and careful execution.</p>
+  </div>
+  <div class="process-grid">
+   <div class="step reveal"><span class="mono">01 — DISCOVER</span><h3>Understand</h3><p>We define the goal, audience, constraints and what success should look like.</p></div>
+   <div class="step reveal delay"><span class="mono">02 — DEFINE</span><h3>Shape the plan</h3><p>We map the structure, prioritize the essentials and agree on a clear direction.</p></div>
+   <div class="step reveal"><span class="mono">03 — CREATE</span><h3>Build & refine</h3><p>Design and development move together, with testing and refinement along the way.</p></div>
+   <div class="step reveal delay"><span class="mono">04 — DELIVER</span><h3>Launch well</h3><p>We review the details, prepare the handoff and make the next steps clear.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="shell">
+  <div class="contact-panel reveal">
+   <div class="contact-intro">
+    <div class="mono">04 / GET IN TOUCH</div>
+    <h2>Have a good idea?<br><span style="color:#777">Let's shape it.</span></h2>
+    <p>Tell us a little about what you're thinking. A clear first message is enough to get the conversation started.</p>
+   </div>
+   <form class="contact-form" id="contactForm">
+    <div class="field"><label for="name">YOUR NAME</label><input id="name" name="name" placeholder="Name" required></div>
+    <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+    <div class="field"><label for="service">WHAT DO YOU NEED?</label>
+     <select id="service" name="service" required>
+      <option value="">Choose a service</option>
+      <option>Web Design & UI/UX</option><option>Web Development</option>
+      <option>Bots & Automation</option><option>Digital Tools</option><option>Something else</option>
+     </select>
+    </div>
+    <div class="field"><label for="message">TELL US ABOUT YOUR IDEA</label><textarea id="message" name="message" required placeholder="Your idea..."></textarea></div>
+    <div class="form-foot">
+     <span class="form-note">Your message is prepared locally. No data is sent automatically.</span>
+     <button class="btn primary" type="submit">PREPARE MESSAGE ↗</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="shell footer-row">
+  <a class="brand" href="#home"><span class="brand-icon"></span>BLACK ROSE</a>
+  <div class="footer-links"><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></div>
+  <span class="mono">© 2026 BLACK ROSE</span>
+ </div>
+</footer>
+
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+ const header=$("#header"),progress=$("#progress");
+ const onScroll=()=>{
+  header.classList.toggle("scrolled",scrollY>30);
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?scrollY/max*100:0)+"%";
+ };
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+ const nav=$("#nav"),menu=$("#menu");
+ menu.addEventListener("click",()=>{
+  nav.classList.toggle("open");
+  menu.textContent=nav.classList.contains("open")?"×":"☰";
+ });
+ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  nav.classList.remove("open");menu.textContent="☰";
+ }));
+
+ let language="en";
+ $("#lang").addEventListener("click",()=>{
+  language=language==="en"?"fa":"en";
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="fa"?"rtl":"ltr";
+  document.querySelectorAll("[data-en]").forEach(el=>{
+   el.textContent=el.dataset[language]||el.dataset.en;
+  });
+  document.querySelectorAll("[data-en-html]").forEach(el=>{
+   el.innerHTML=el.dataset[language+"Html"]||el.dataset.enHtml;
+  });
+ });
+
+ if(matchMedia("(pointer:fine)").matches){
+  const rose=$("#rose");
+  addEventListener("pointermove",e=>{
+   const x=e.clientX/innerWidth-.5;
+   const y=e.clientY/innerHeight-.5;
+   rose.style.transform=`translate(${x*13}px,${y*13}px) rotateX(${-y*5}deg) rotateY(${x*7}deg)`;
+  });
+ }
+
+ $("#contactForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const data=new FormData(e.currentTarget);
+  const message=
+   `BLACK ROSE — Project enquiry\n`+
+   `Name: ${data.get("name")}\n`+
+   `Email: ${data.get("email")}\n`+
+   `Service: ${data.get("service")}\n`+
+   `Message: ${data.get("message")}`;
+  const status=$("#status");
+  try{
+   await navigator.clipboard.writeText(message);
+   status.textContent="Message copied. Paste it into your email or messaging app.";
+  }catch{
+   status.textContent="Clipboard unavailable. Please copy the form details manually.";
+  }
+ });
+})();
+</script>
+<!-- BLACK ROSE MOTION SCRIPT START -->
+<script>
+(() => {
+  if (window.__blackRoseMotionInstalled) return;
+  window.__blackRoseMotionInstalled = true;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reveal elements on scroll
+  if (!reduced && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("br-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(
+      "main section, .service-card, .process-card"
+    ).forEach((el) => {
+      el.classList.add("br-reveal");
+      observer.observe(el);
+    });
+  }
+
+  // Mouse-following light on desktop
+  if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const light = document.createElement("div");
+    light.className = "br-mouse-light";
+    document.body.appendChild(light);
+
+    let scheduled = false;
+    let x = 0, y = 0;
+
+    window.addEventListener("pointermove", (event) => {
+      x = event.clientX;
+      y = event.clientY;
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        light.style.left = x + "px";
+        light.style.top = y + "px";
+        scheduled = false;
+      });
+    }, { passive: true });
+
+    // Gentle 3D card tilt
+    document.querySelectorAll(".service-card, .process-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - .5;
+        const py = (event.clientY - rect.top) / rect.height - .5;
+        card.style.transform =
+          `perspective(900px) rotateX(${-py * 4}deg) rotateY(${px * 4}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+})();
+</script>
+<!-- BLACK ROSE MOTION SCRIPT END -->
+</body>
+</html>

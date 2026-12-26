@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8">>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>BLACK ROSE — Digital Craft</title>
@@ -640,7 +640,7 @@ h1, h2, h3 {
     to { rotate: 360deg; }
 }
 
-max-width:700px {
+@media (max-width: 700px) {
     .br-floating-orb {
         right: 12px;
         width: 48px;
@@ -649,7 +649,7 @@ max-width:700px {
     }
 }
 
-prefers-reduced-motion:reduce {
+@media (prefers-reduced-motion: reduce) {
     .br-floating-orb,
     .br-floating-orb .orb-ring {
         animation: none !important;
@@ -676,7 +676,7 @@ prefers-reduced-motion:reduce {
     filter: blur(0);
 }
 
-prefers-reduced-motion: reduce {
+@media (prefers-reduced-motion: reduce) {
     .reveal,
     .reveal.visible {
         opacity: 1;
@@ -731,14 +731,14 @@ prefers-reduced-motion: reduce {
     }
 }
 
-max-width:700px {
+@media (max-width: 700px) {
     .br-orb-word {
         font-size: 8px;
         letter-spacing: 2px;
     }
 }
 
-prefers-reduced-motion:reduce {
+@media (prefers-reduced-motion: reduce) {
     .br-orb-word {
         display: none !important;
     }
@@ -937,7 +937,7 @@ prefers-reduced-motion:reduce {
   opacity: 1;
   transform: translateY(0);
 }
-max-width:700px {
+@media (max-width: 700px) {
   .brx-section { padding: 80px 22px; }
   .brx-grid { grid-template-columns: 1fr; }
   .brx-standard {
@@ -946,11 +946,1391 @@ max-width:700px {
   }
   .brx-orbit { width: min(75vw,270px); }
 }
-prefers-reduced-motion:reduce {
+@media (prefers-reduced-motion: reduce) {
   .brx-section *, .brx-section *::before, .brx-section *::after {
     animation: none !important;
     transition: none !important;
   }
+}
+</style>
+
+<style>
+
+/* BLACK ROSE LUXURY MOTION V4 */
+
+:root {
+  --br-motion-ease: cubic-bezier(.22,1,.36,1);
+  --br-silver: rgba(225,230,238,.75);
+}
+
+/* Smooth global motion */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a, button, .service-card, .process-card,
+[class*="card"], .rose-stage, .hero-art {
+  transition:
+    transform .65s var(--br-motion-ease),
+    border-color .5s ease,
+    box-shadow .6s ease,
+    background-color .5s ease,
+    opacity .5s ease;
+}
+
+/* Cinematic section lighting */
+section {
+  position: relative;
+  isolation: isolate;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .16;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(190,195,205,.12),
+      transparent 65%
+    );
+}
+
+/* Hero artwork */
+.hero-art,
+.rose-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.rose-photo {
+  animation: brRoseFloat 8s ease-in-out infinite;
+  filter: drop-shadow(0 15px 35px rgba(210,215,225,.12));
+  transition: filter .8s ease, transform .8s var(--br-motion-ease);
+}
+
+.rose-photo:hover {
+  filter: drop-shadow(0 20px 55px rgba(220,225,235,.28));
+}
+
+@keyframes brRoseFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+/* Orbit details */
+.orbit {
+  transform-origin: center;
+  animation: brOrbitSpin 24s linear infinite;
+}
+
+.orbit.two {
+  animation-duration: 32s;
+  animation-direction: reverse;
+}
+
+.orbit-dot {
+  animation: brDotPulse 3s ease-in-out infinite;
+}
+
+@keyframes brOrbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes brDotPulse {
+  0%, 100% { opacity: .45; filter: brightness(.8); }
+  50% { opacity: 1; filter: brightness(1.7); }
+}
+
+/* Silver shine on interactive elements */
+button, .btn, a.button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after, .btn::after, a.button::after {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -65%;
+  width: 35%;
+  height: 260%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.22),
+    transparent
+  );
+  transition: left .85s ease;
+  pointer-events: none;
+}
+
+button:hover::after,
+.btn:hover::after,
+a.button:hover::after {
+  left: 140%;
+}
+
+/* Card depth */
+[class*="card"]:hover,
+.service-card:hover,
+.process-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(220,225,235,.35);
+  box-shadow: 0 18px 55px rgba(0,0,0,.24);
+}
+
+/* Elegant text selection */
+::selection {
+  color: #080808;
+  background: #d7dbe2;
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .rose-photo {
+    animation-duration: 10s;
+  }
+
+  [class*="card"]:hover,
+  .service-card:hover,
+  .process-card:hover {
+    transform: none;
+  }
+}
+
+</style>
+<!-- BLACK_ROSE_LUXURY_MOTION_V4 -->
+
+<style>
+
+/* BLACK ROSE CINEMATIC EXPERIENCE V5 */
+
+:root {
+  --br-v5-silver: #dce1e9;
+  --br-v5-muted: rgba(220,225,235,.48);
+  --br-v5-ease: cubic-bezier(.16,1,.3,1);
+}
+
+/* Cinematic atmosphere */
+body {
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .20;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(170,180,200,.10), transparent 38%),
+    radial-gradient(ellipse at 85% 75%, rgba(190,195,210,.08), transparent 42%);
+  animation: brV5Atmosphere 18s ease-in-out infinite alternate;
+}
+
+@keyframes brV5Atmosphere {
+  from { transform: translate3d(-1%,0,0) scale(1); }
+  to { transform: translate3d(1%,1%,0) scale(1.04); }
+}
+
+/* Silver typography */
+h1, h2, h3 {
+  text-rendering: geometricPrecision;
+}
+
+h1 {
+  text-shadow: 0 0 35px rgba(220,225,235,.08);
+}
+
+h2 {
+  text-shadow: 0 0 25px rgba(220,225,235,.06);
+}
+
+/* Animated silver highlight */
+.br-v5-shine {
+  background: linear-gradient(
+    110deg,
+    #f5f5f5 0%,
+    #aeb5c0 25%,
+    #ffffff 48%,
+    #9ca5b2 68%,
+    #f5f5f5 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brV5TextShine 8s linear infinite;
+}
+
+@keyframes brV5TextShine {
+  to { background-position: 220% center; }
+}
+
+/* Premium interactive surfaces */
+.service-card,
+.process-card,
+[class*="service-card"],
+[class*="process-card"],
+#process .card,
+#services .card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform .7s var(--br-v5-ease),
+    border-color .6s ease,
+    box-shadow .7s ease,
+    background .7s ease;
+}
+
+/* Moving metallic border */
+.service-card::before,
+.process-card::before,
+[class*="service-card"]::before,
+[class*="process-card"]::before,
+#process .card::before,
+#services .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 10%,
+    rgba(255,255,255,.55) 35%,
+    rgba(160,175,195,.10) 55%,
+    transparent 80%
+  );
+  background-size: 220% 220%;
+  transition: opacity .6s ease;
+  z-index: 2;
+}
+
+.service-card:hover::before,
+.process-card:hover::before,
+[class*="service-card"]:hover::before,
+[class*="process-card"]:hover::before,
+#process .card:hover::before,
+#services .card:hover::before {
+  opacity: .8;
+  animation: brV5BorderFlow 3s linear infinite;
+}
+
+@keyframes brV5BorderFlow {
+  to { background-position: 220% 220%; }
+}
+
+/* Pointer spotlight */
+.service-card::after,
+.process-card::after,
+[class*="service-card"]::after,
+[class*="process-card"]::after,
+#process .card::after,
+#services .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--br-v5-x, 50%) var(--br-v5-y, 50%),
+    rgba(220,230,245,.13),
+    transparent 72%
+  );
+  transition: opacity .5s ease;
+}
+
+.service-card:hover::after,
+.process-card:hover::after,
+[class*="service-card"]:hover::after,
+[class*="process-card"]:hover::after,
+#process .card:hover::after,
+#services .card:hover::after {
+  opacity: 1;
+}
+
+/* Buttons */
+button, .btn, a.button {
+  transition:
+    transform .45s var(--br-v5-ease),
+    box-shadow .5s ease,
+    border-color .5s ease,
+    filter .5s ease;
+}
+
+button:hover, .btn:hover, a.button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 8px 32px rgba(210,220,235,.13);
+}
+
+/* Hero depth */
+.hero-art,
+.rose-stage {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.rose-photo {
+  will-change: transform, filter;
+  transition:
+    transform 1s var(--br-v5-ease),
+    filter 1s ease;
+}
+
+.rose-photo:hover {
+  transform: scale(1.035);
+  filter: contrast(1.04) brightness(1.06)
+    drop-shadow(0 22px 55px rgba(215,225,240,.2));
+}
+
+/* Process section */
+#process {
+  perspective: 1200px;
+}
+
+#process .process-card,
+#process [class*="card"] {
+  transition-delay: 0ms;
+}
+
+#process .process-card:hover,
+#process [class*="card"]:hover {
+  transform: translateY(-9px) rotateX(2deg);
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.32),
+    0 0 35px rgba(205,215,230,.07);
+}
+
+/* Subtle separators */
+section:not(:first-of-type)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(210,220,235,.16),
+    transparent
+  );
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: linear-gradient(#777f8d, #30343b);
+}
+
+/* Mobile tuning */
+@media (max-width: 700px) {
+  body::before {
+    opacity: .12;
+  }
+
+  .service-card:hover,
+  .process-card:hover,
+  #process [class*="card"]:hover {
+    transform: translateY(-3px);
+  }
+
+  .rose-photo:hover {
+    transform: none;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .br-v5-shine,
+  .service-card,
+  .process-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+<!-- BLACK_ROSE_CINEMATIC_EXPERIENCE_V5 -->
+<style id="brx-capabilities-premium">
+
+/* BLACK_ROSE_CAPABILITIES_PREMIUM_V1 */
+
+#br-capabilities {
+    position: relative;
+    isolation: isolate;
+}
+
+#br-capabilities .brx-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    perspective: 1200px;
+}
+
+#br-capabilities .brx-card {
+    --brx-x: 50%;
+    --brx-y: 50%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 255px;
+    padding: 34px;
+    border: 1px solid rgba(220,225,238,.13);
+    border-radius: 3px;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012) 55%, rgba(255,255,255,.025));
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.2),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    transform: translateY(0);
+    transition:
+        transform .65s cubic-bezier(.16,1,.3,1),
+        border-color .5s ease,
+        box-shadow .65s ease,
+        background .65s ease;
+}
+
+#br-capabilities .brx-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(
+            360px circle at var(--brx-x) var(--brx-y),
+            rgba(220,230,245,.13),
+            rgba(220,230,245,.035) 35%,
+            transparent 72%
+        );
+    transition: opacity .55s ease;
+}
+
+#br-capabilities .brx-card::after {
+    content: "";
+    position: absolute;
+    top: -70%;
+    left: -85%;
+    width: 48%;
+    height: 240%;
+    pointer-events: none;
+    transform: rotate(22deg);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.16),
+        transparent
+    );
+    transition: left 1s cubic-bezier(.16,1,.3,1);
+}
+
+#br-capabilities .brx-card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(225,232,245,.42);
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018));
+    box-shadow:
+        0 28px 65px rgba(0,0,0,.42),
+        0 0 32px rgba(210,220,240,.065),
+        inset 0 1px 0 rgba(255,255,255,.09);
+}
+
+#br-capabilities .brx-card:hover::before {
+    opacity: 1;
+}
+
+#br-capabilities .brx-card:hover::after {
+    left: 145%;
+}
+
+#br-capabilities .brx-index {
+    display: inline-block;
+    color: rgba(220,225,238,.55);
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: color .4s ease;
+}
+
+#br-capabilities .brx-card:hover .brx-index {
+    color: #fff;
+}
+
+/* Symbols intentionally remain unchanged and stationary */
+#br-capabilities .brx-symbol {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    min-width: 38px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 25px 0 18px;
+    color: #e8eaf0;
+    font-size: 29px;
+    line-height: 1;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+}
+
+#br-capabilities .brx-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 13px;
+    color: #f1f1f4;
+    font-size: clamp(14px, 1.3vw, 17px);
+    font-weight: 600;
+    letter-spacing: .12em;
+    transition: color .45s ease, letter-spacing .45s ease;
+}
+
+#br-capabilities .brx-card:hover h3 {
+    color: #fff;
+    letter-spacing: .15em;
+}
+
+#br-capabilities .brx-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 390px;
+    margin: 0;
+    color: rgba(220,225,235,.62);
+    font-size: 13px;
+    line-height: 1.95;
+    transition: color .45s ease;
+}
+
+#br-capabilities .brx-card:hover p {
+    color: rgba(235,238,245,.86);
+}
+
+#br-capabilities .brx-card.brx-premium-in {
+    animation: brxPremiumEntry .85s cubic-bezier(.16,1,.3,1) both;
+}
+
+#br-capabilities .brx-card:nth-child(2).brx-premium-in {
+    animation-delay: .08s;
+}
+
+#br-capabilities .brx-card:nth-child(3).brx-premium-in {
+    animation-delay: .16s;
+}
+
+#br-capabilities .brx-card:nth-child(4).brx-premium-in {
+    animation-delay: .24s;
+}
+
+@keyframes brxPremiumEntry {
+    from {
+        opacity: .35;
+        transform: translateY(28px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+#br-capabilities .brx-heading h2 {
+    text-shadow: 0 0 35px rgba(220,225,240,.08);
+}
+
+@media (max-width: 700px) {
+    #br-capabilities .brx-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    #br-capabilities .brx-card {
+        min-height: 220px;
+        padding: 27px 23px;
+    }
+
+    #br-capabilities .brx-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #br-capabilities .brx-card,
+    #br-capabilities .brx-card::before,
+    #br-capabilities .brx-card::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #br-capabilities .brx-card:hover {
+        transform: none;
+    }
+}
+</style>
+<!-- BLACK_ROSE_GLOBAL_LUXURY_V1 -->
+<style id="br-global-luxury-v1">
+:root {
+  --br-silver: rgba(225,230,238,.82);
+  --br-soft-white: rgba(255,255,255,.92);
+  --brx-mouse-x: 50%;
+  --brx-mouse-y: 50%;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  color: #080808;
+  background: #d8dce2;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #777 #090909;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: .20;
+  background:
+    radial-gradient(
+      460px circle at var(--brx-mouse-x) var(--brx-mouse-y),
+      rgba(210,220,235,.13),
+      transparent 72%
+    );
+  transition: opacity .35s ease;
+}
+
+#nav {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition:
+    background .4s ease,
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+#nav a,
+#nav button {
+  transition: color .3s ease, opacity .3s ease;
+}
+
+#nav a:hover,
+#nav button:hover {
+  color: #fff;
+}
+
+button,
+.btn,
+.button,
+a.button {
+  position: relative;
+  transition:
+    transform .35s cubic-bezier(.2,.8,.2,1),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease,
+    color .35s ease;
+}
+
+button:hover,
+.btn:hover,
+.button:hover,
+a.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 34px rgba(210,220,235,.10);
+}
+
+button:active,
+.btn:active,
+.button:active,
+a.button:active {
+  transform: translateY(-1px) scale(.985);
+}
+
+.brx-card,
+.service-card,
+.process-card,
+.service-item,
+.process-item {
+  transition:
+    transform .55s cubic-bezier(.2,.8,.2,1),
+    border-color .45s ease,
+    background .45s ease,
+    box-shadow .45s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.brx-card:hover,
+.service-card:hover,
+.process-card:hover,
+.service-item:hover,
+.process-item:hover {
+  box-shadow:
+    0 22px 65px rgba(0,0,0,.32),
+    0 0 30px rgba(220,225,235,.055);
+}
+
+section img {
+  transition:
+    transform .8s cubic-bezier(.2,.7,.2,1),
+    filter .6s ease;
+}
+
+section img:hover {
+  filter: brightness(1.07) contrast(1.035);
+}
+
+a {
+  text-underline-offset: 5px;
+  transition: color .3s ease, opacity .3s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid rgba(220,225,235,.8);
+  outline-offset: 4px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 700px) {
+  body::after {
+    opacity: .12;
+  }
+
+  button:hover,
+  .btn:hover,
+  .button:hover,
+  a.button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  body::after {
+    display: none;
+  }
+}
+</style>
+
+<!-- BLACK_ROSE_PERFORMANCE_TUNING_V1 -->
+<style>
+/* Pause decorative CSS motion when the page is not visible */
+html.br-page-hidden *,
+html.br-page-hidden *::before,
+html.br-page-hidden *::after {
+    animation-play-state: paused !important;
+}
+
+/* Reduce pointer effects on touch devices */
+@media (hover: none), (pointer: coarse) {
+    #brPointerLight {
+        display: none !important;
+    }
+
+    #brParticles {
+        opacity: .38 !important;
+    }
+
+    #br-capabilities .brx-card {
+        transition-duration: .22s !important;
+    }
+}
+
+/* Reduce expensive visual rendering on smaller screens */
+@media (max-width: 700px) {
+    .br-floating-orb {
+        opacity: .78;
+    }
+
+    #brParticles {
+        opacity: .3 !important;
+    }
+
+    #br-capabilities .brx-card {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+/* Respect the device motion accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    html *,
+    html *::before,
+    html *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+
+<!-- BLACK_ROSE_CLEAN_CURSOR_V1 -->
+<style>
+/* Remove only the custom white cursor dot and ring */
+#cursor,
+#cursorRing {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Restore the normal system cursor */
+body {
+    cursor: auto !important;
+}
+
+a,
+button,
+[role="button"],
+select {
+    cursor: pointer !important;
+}
+
+input,
+textarea {
+    cursor: text !important;
+}
+
+/* Keep the ambient pointer light visible */
+#brPointerLight {
+    display: block;
+    pointer-events: none !important;
+}
+</style>
+<style id="BLACK_ROSE_HERO_ORBITAL_SPHERE_V1">
+/* BLACK ROSE — Orbital Silver Sphere */
+#roseStage .rose-photo {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+#roseStage {
+    perspective: 1100px;
+}
+
+#roseStage .br-hero-orb {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(66vw, 430px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 0 35px rgba(190,200,215,.12));
+}
+
+.br-hero-orb .orb-core {
+    position: absolute;
+    width: 43%;
+    height: 43%;
+    left: 28.5%;
+    top: 28.5%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255,255,255,.95), transparent 9%),
+      radial-gradient(circle at 35% 30%, #dce1e8 0%, #858d9a 16%, #303641 39%, #101318 67%, #020305 100%);
+    box-shadow:
+      inset -18px -15px 35px rgba(0,0,0,.9),
+      inset 8px 8px 22px rgba(255,255,255,.28),
+      0 0 35px rgba(210,220,235,.22),
+      0 0 90px rgba(180,195,220,.12);
+    animation: brOrbPulse 5s ease-in-out infinite;
+}
+
+.br-hero-orb .orb-halo {
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    border: 1px solid rgba(220,230,245,.17);
+    box-shadow: 0 0 30px rgba(210,220,240,.12);
+    animation: brOrbHalo 8s ease-in-out infinite alternate;
+}
+
+.br-hero-orb .orb-ring {
+    position: absolute;
+    inset: 5%;
+    border: 1px solid rgba(218,228,242,.62);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    box-shadow: 0 0 13px rgba(210,225,245,.13);
+}
+
+.br-hero-orb .orb-ring.ring-a {
+    transform: rotateX(70deg) rotateZ(0deg);
+    animation: brOrbSpinA 13s linear infinite;
+}
+
+.br-hero-orb .orb-ring.ring-b {
+    inset: 12%;
+    border-color: rgba(255,255,255,.34);
+    transform: rotateY(68deg) rotateZ(20deg);
+    animation: brOrbSpinB 17s linear infinite;
+}
+
+.br-hero-orb .orb-ring.ring-c {
+    inset: -2%;
+    border-color: rgba(180,195,220,.38);
+    transform: rotateX(35deg) rotateY(58deg);
+    animation: brOrbSpinC 21s linear infinite;
+}
+
+.br-hero-orb .orb-ring.ring-d {
+    inset: 18%;
+    border-color: rgba(235,240,250,.22);
+    transform: rotateX(82deg) rotateY(25deg);
+    animation: brOrbSpinD 10s linear infinite;
+}
+
+.br-hero-orb .orb-node {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f0f3f8;
+    box-shadow: 0 0 12px 3px rgba(220,230,245,.55);
+    left: 50%;
+    top: 5%;
+}
+
+.br-hero-orb .orb-node.node-two {
+    left: 9%;
+    top: 65%;
+    width: 4px;
+    height: 4px;
+}
+
+.br-hero-orb .orb-node.node-three {
+    left: 83%;
+    top: 30%;
+    width: 5px;
+    height: 5px;
+}
+
+@keyframes brOrbSpinA {
+    from { transform: rotateX(70deg) rotateZ(0deg); }
+    to { transform: rotateX(70deg) rotateZ(360deg); }
+}
+@keyframes brOrbSpinB {
+    from { transform: rotateY(68deg) rotateZ(20deg); }
+    to { transform: rotateY(68deg) rotateZ(380deg); }
+}
+@keyframes brOrbSpinC {
+    from { transform: rotateX(35deg) rotateY(58deg) rotateZ(0deg); }
+    to { transform: rotateX(35deg) rotateY(58deg) rotateZ(-360deg); }
+}
+@keyframes brOrbSpinD {
+    from { transform: rotateX(82deg) rotateY(25deg) rotateZ(0deg); }
+    to { transform: rotateX(82deg) rotateY(25deg) rotateZ(360deg); }
+}
+@keyframes brOrbPulse {
+    0%,100% { transform: scale(.96); filter: brightness(.9); }
+    50% { transform: scale(1.04); filter: brightness(1.15); }
+}
+@keyframes brOrbHalo {
+    from { transform: scale(.94); opacity: .35; }
+    to { transform: scale(1.08); opacity: .8; }
+}
+
+@media (max-width: 700px) {
+    #roseStage .br-hero-orb {
+        width: min(78vw, 330px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #roseStage .br-hero-orb *,
+    #roseStage .br-hero-orb {
+        animation: none !important;
+    }
+}
+</style>
+
+<style id="BLACK_ROSE_REAL_SUN_V1">
+/* Keep the solar orb centered in its original hero stage */
+#roseStage {
+    position: relative !important;
+}
+
+#roseStage .br-hero-orb {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(430px, 72vw) !important;
+    height: min(430px, 72vw) !important;
+    max-width: 430px !important;
+    z-index: 4 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+}
+
+#roseStage .br-hero-orb .orb-core {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    background-color: #ff8b18 !important;
+    background-image: url("https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26681/PIA26681.jpg") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    animation: brSunImageDrift 32s ease-in-out infinite alternate !important;
+    box-shadow:
+        0 0 24px rgba(255,160,45,.8),
+        0 0 65px rgba(255,115,20,.48),
+        0 0 115px rgba(255,85,5,.25) !important;
+}
+
+#roseStage .br-hero-orb .orb-core::before {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(255,210,120,.2),
+        transparent 25%,
+        rgba(255,90,10,.22),
+        transparent 55%,
+        rgba(255,225,150,.18),
+        transparent 80%
+    );
+    mix-blend-mode: screen;
+    opacity: .75;
+    animation: brSunPlasma 18s linear infinite;
+}
+
+#roseStage .br-hero-orb .orb-core::after {
+    content: "";
+    position: absolute;
+    inset: -3%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at 35% 30%,
+        transparent 45%,
+        rgba(255,180,65,.08) 66%,
+        rgba(255,90,5,.3) 100%
+    );
+    animation: brSunCorona 5s ease-in-out infinite alternate;
+}
+
+#roseStage .br-hero-orb .orb-halo {
+    background: radial-gradient(
+        circle,
+        rgba(255,165,55,.42),
+        rgba(255,95,10,.14) 48%,
+        transparent 72%
+    ) !important;
+    filter: blur(22px) !important;
+    opacity: .9 !important;
+    animation: brSunCorona 5s ease-in-out infinite alternate;
+}
+
+#roseStage .br-hero-orb .orb-ring {
+    pointer-events: none !important;
+}
+
+@keyframes brSunPlasma {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1.06); }
+}
+
+@keyframes brSunCorona {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+@keyframes brSunImageDrift {
+    from { background-size: 100% 100%; }
+    to { background-size: 112% 112%; }
+}
+
+max-width: 600px {
+    #roseStage .br-hero-orb {
+        width: min(300px, 76vw) !important;
+        height: min(300px, 76vw) !important;
+    }
+}
+
+prefers-reduced-motion: reduce {
+    #roseStage .br-hero-orb *,
+    #roseStage .br-hero-orb .orb-core {
+        animation: none !important;
+    }
+}
+</style>
+<style id="BLACK_ROSE_MONOCHROME_SUN_WEBGL_V1">
+#roseStage {
+    position: relative !important;
+}
+
+#roseStage .br-hero-orb {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: translate(-50%,-50%) !important;
+    width: min(430px,72vw) !important;
+    height: min(430px,72vw) !important;
+    max-width: 430px !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    isolation: isolate !important;
+}
+
+#roseStage .br-hero-orb .orb-core {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+#br-mono-sun-canvas {
+    position: absolute !important;
+    inset: -12% !important;
+    width: 124% !important;
+    height: 124% !important;
+    display: block !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+}
+
+#roseStage .br-hero-orb .orb-halo {
+    opacity: .8 !important;
+    filter: blur(28px) grayscale(1) !important;
+    background: radial-gradient(circle,rgba(255,255,255,.25),rgba(160,160,160,.09) 48%,transparent 72%) !important;
+}
+
+#roseStage .br-hero-orb .orb-ring {
+    z-index: 4 !important;
+    border-color: rgba(220,225,235,.48) !important;
+    box-shadow: 0 0 15px rgba(255,255,255,.14) !important;
+}
+
+#roseStage .br-hero-orb .orb-node {
+    z-index: 5 !important;
+    background: #fff !important;
+    box-shadow: 0 0 14px #fff !important;
+}
+
+max-width:600px {
+    #roseStage .br-hero-orb {
+        width: min(300px,76vw) !important;
+        height: min(300px,76vw) !important;
+    }
+}
+
+prefers-reduced-motion:reduce {
+    #br-mono-sun-canvas {
+        opacity: .9;
+    }
+}
+</style>
+<style id="BLACK_ROSE_GRASS_ORBITAL_ART_V1">
+#roseStage {
+  position: relative !important;
+  isolation: isolate;
+}
+
+#roseStage .br-hero-orb,
+#roseStage #br-grass-orb-canvas,
+#roseStage #br-electric-roots-canvas,
+#roseStage #br-mono-sun-canvas {
+  display: none !important;
+}
+
+#br-grass-orb-new {
+  position: absolute;
+  width: min( min(76vw, 460px), 100%);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  perspective: 1000px;
+  filter: drop-shadow(0 0 24px rgba(120,190,110,.18));
+}
+
+#br-grass-orb-new .grass-ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(195,230,184,.35);
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(205,245,190,.95) 0deg .45deg,
+      rgba(95,150,82,.85) .6deg .85deg,
+      transparent 1deg 2.2deg,
+      rgba(170,215,150,.9) 2.4deg 2.65deg,
+      transparent 2.9deg 3.5deg
+    );
+  -webkit-mask: radial-gradient(ellipse, transparent 0 65%, #000 67% 71%, transparent 73%);
+  mask: radial-gradient(ellipse, transparent 0 65%, #000 67% 71%, transparent 73%);
+  box-shadow: 0 0 15px rgba(140,210,120,.12);
+}
+
+#br-grass-orb-new .grass-ring:nth-child(1) {
+  animation: brGrassOrbitA 12s linear infinite;
+  transform: rotateX(68deg) rotateY(8deg);
+}
+#br-grass-orb-new .grass-ring:nth-child(2) {
+  inset: 5%;
+  animation: brGrassOrbitB 17s linear infinite reverse;
+  transform: rotateX(72deg) rotateY(48deg);
+  opacity: .8;
+}
+#br-grass-orb-new .grass-ring:nth-child(3) {
+  inset: 16%;
+  animation: brGrassOrbitC 10s linear infinite;
+  transform: rotateX(58deg) rotateY(-55deg);
+  opacity: .9;
+}
+#br-grass-orb-new .grass-ring:nth-child(4) {
+  inset: 1%;
+  animation: brGrassOrbitD 22s linear infinite reverse;
+  transform: rotateX(78deg) rotateY(75deg);
+  opacity: .65;
+}
+#br-grass-orb-new .grass-ring:nth-child(5) {
+  inset: 21%;
+  animation: brGrassOrbitA 14s linear infinite reverse;
+  transform: rotateX(48deg) rotateY(90deg);
+  opacity: .72;
+}
+#br-grass-orb-new .grass-ring:nth-child(6) {
+  inset: 9%;
+  animation: brGrassOrbitC 19s linear infinite;
+  transform: rotateX(82deg) rotateY(-25deg);
+  opacity: .55;
+}
+
+#br-grass-orb-new .grass-center-glow {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(160,220,140,.12), transparent 68%);
+  animation: brGrassBreath 4s ease-in-out infinite alternate;
+}
+
+@keyframes brGrassOrbitA {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes brGrassOrbitB {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes brGrassOrbitC {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes brGrassOrbitD {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes brGrassBreath {
+  from { opacity: .35; scale: .8; }
+  to { opacity: 1; scale: 1.15; }
+}
+
+max-width: 700px {
+  #br-grass-orb-new { width: min(78vw, 340px); }
+}
+prefers-reduced-motion: reduce {
+  #br-grass-orb-new * { animation: none !important; }
 }
 </style>
 </head>
@@ -1601,13 +2981,13 @@ $('#year').textContent=new Date().getFullYear();
     }
 }
 
-max-width: 600px {
+@media (max-width: 600px) {
     .br-hero-word {
         font-size: 10px;
         letter-spacing: 2px;
     }
 }
-prefers-reduced-motion: reduce {
+@media (prefers-reduced-motion: reduce) {
     .br-hero-word { animation-duration: 1.2s; }
 }
 </style>
@@ -1813,13 +3193,13 @@ body.br-persian-mode :is(.service-card,.process-card,.about-card,.card)::after {
     to { opacity: 1; transform: scale(1.35); }
 }
 
-max-width: 700px {
+@media (max-width: 700px) {
     body.br-persian-mode :is(h1,h2,h3) {
         padding: 9px 13px;
     }
 }
 
-prefers-reduced-motion: reduce {
+@media (prefers-reduced-motion: reduce) {
     body.br-persian-mode *,
     body.br-persian-mode *::before,
     body.br-persian-mode *::after {
@@ -1939,7 +3319,7 @@ body.br-persian-mode ::placeholder {
     opacity: .6;
 }
 
-max-width:600px {
+@media (max-width: 600px) {
     body.br-persian-mode :is(p,li,label) {
         font-size: 13px;
     }
@@ -2010,7 +3390,7 @@ max-width:600px {
     50% { translate: 0 -4px; }
 }
 
-max-width:600px {
+@media (max-width: 600px) {
     .br-independent-options {
         gap: 10px !important;
     }
@@ -2047,7 +3427,7 @@ max-width:600px {
         const candidates = [...document.querySelectorAll("section,article,div")]
             .filter(el => {
                 const text = normalize(el.innerText);
-                return /ایده|قالب|پیشنهاد|طرح/.test(text);
+                return /Ø§ÛŒØ¯Ù‡|Ù‚Ø§Ù„Ø¨|Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯|Ø·Ø±Ø­/.test(text);
             });
 
         let chosen = null;
@@ -2273,7 +3653,7 @@ body.br-persian-mode :is(button,.btn,a.button) {
 }
 
 /* Mobile */
-max-width:700px {
+@media (max-width: 700px) {
     .br-motion-light {
         display: none;
     }
@@ -2284,7 +3664,7 @@ max-width:700px {
 }
 
 /* Accessibility */
-prefers-reduced-motion:reduce {
+@media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 
     body *,
@@ -2436,7 +3816,7 @@ body.br-persian-mode .br-process-upgraded > * {
     font-family: 'Estedad','Vazirmatn',sans-serif !important;
 }
 
-max-width:750px {
+@media (max-width: 750px) {
     .br-process-upgraded {
         grid-template-columns: 1fr !important;
         gap: 14px !important;
@@ -2526,5 +3906,930 @@ max-width:750px {
   });
 })();
 </script>
+
+<script>
+
+/* BLACK ROSE LUXURY MOTION V4 */
+
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const root = document.documentElement;
+  let frame = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+
+  // Subtle pointer lighting
+  if (window.matchMedia("(pointer:fine)").matches) {
+    document.addEventListener("pointermove", (event) => {
+      targetX = (event.clientX / window.innerWidth - .5) * 2;
+      targetY = (event.clientY / window.innerHeight - .5) * 2;
+
+      if (frame) return;
+
+      frame = requestAnimationFrame(function update() {
+        currentX += (targetX - currentX) * .055;
+        currentY += (targetY - currentY) * .055;
+
+        root.style.setProperty("--br-pointer-x", (event.clientX || 0) + "px");
+        root.style.setProperty("--br-pointer-y", (event.clientY || 0) + "px");
+
+        const stage = document.querySelector(".rose-stage, .hero-art");
+
+        if (stage && !stage.matches(":hover")) {
+          stage.style.setProperty("--br-tilt-x", (-currentY * 2.2).toFixed(2) + "deg");
+          stage.style.setProperty("--br-tilt-y", (currentX * 2.2).toFixed(2) + "deg");
+        }
+
+        if (Math.abs(targetX-currentX) + Math.abs(targetY-currentY) > .002) {
+          frame = requestAnimationFrame(update);
+        } else {
+          frame = 0;
+        }
+      });
+    }, { passive: true });
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .rose-stage, .hero-art {
+        transform:
+          perspective(1100px)
+          rotateX(var(--br-tilt-x, 0deg))
+          rotateY(var(--br-tilt-y, 0deg));
+      }
+      #brMotionLight {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          420px circle at var(--br-pointer-x, 50%) var(--br-pointer-y, 50%),
+          rgba(205,215,230,.055),
+          transparent 72%
+        );
+      }
+    `;
+    document.head.appendChild(style);
+
+    const light = document.createElement("div");
+    light.id = "brMotionLight";
+    light.setAttribute("aria-hidden", "true");
+    document.body.appendChild(light);
+  }
+
+  // Gentle reveal for elements already using reveal classes
+  const revealItems = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window && revealItems.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: .12 });
+
+    revealItems.forEach((item) => observer.observe(item));
+  }
+})();
+
+</script>
+<!-- BLACK_ROSE_LUXURY_MOTION_V4 -->
+
+<script>
+
+/* BLACK ROSE CINEMATIC EXPERIENCE V5 */
+
+(() => {
+  if (window.__BR_V5_STARTED) return;
+  window.__BR_V5_STARTED = true;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer:fine)").matches;
+
+  if (reduced || !finePointer) return;
+
+  const cards = document.querySelectorAll(
+    ".service-card, .process-card, [class*='service-card'], [class*='process-card'], #process .card, #services .card"
+  );
+
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      card.style.setProperty("--br-v5-x", x + "px");
+      card.style.setProperty("--br-v5-y", y + "px");
+
+      const px = x / rect.width - .5;
+      const py = y / rect.height - .5;
+
+      card.style.transform =
+        "perspective(900px) translateY(-5px) rotateX(" +
+        (-py * 3).toFixed(2) + "deg) rotateY(" +
+        (px * 3).toFixed(2) + "deg)";
+    }, { passive: true });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // Apply silver highlight to prominent headings
+  document.querySelectorAll("h1, h2").forEach((heading) => {
+    if (!heading.closest("nav")) heading.classList.add("br-v5-shine");
+  });
+
+  // Stop unnecessary pointer work when tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      cards.forEach((card) => card.style.transform = "");
+    }
+  });
+})();
+
+</script>
+<!-- BLACK_ROSE_CINEMATIC_EXPERIENCE_V5 -->
+
+<script>
+(function () {
+    "use strict";
+
+    const section = document.getElementById("br-capabilities");
+    if (!section || section.dataset.brxPremiumReady === "1") return;
+
+    section.dataset.brxPremiumReady = "1";
+
+    const cards = section.querySelectorAll(".brx-card");
+
+    cards.forEach(function (card) {
+        card.addEventListener("pointermove", function (event) {
+            const rect = card.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+            card.style.setProperty("--brx-x", x + "%");
+            card.style.setProperty("--brx-y", y + "%");
+        }, { passive: true });
+
+        card.addEventListener("pointerleave", function () {
+            card.style.setProperty("--brx-x", "50%");
+            card.style.setProperty("--brx-y", "50%");
+        }, { passive: true });
+    });
+
+    if (!("IntersectionObserver" in window)) {
+        cards.forEach(card => card.classList.add("brx-premium-in"));
+        return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("brx-premium-in");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.16 });
+
+    cards.forEach(card => observer.observe(card));
+})();
+</script>
+<!-- BLACK_ROSE_GLOBAL_LUXURY_V1 -->
+<script id="br-global-luxury-js-v1">
+(() => {
+  if (window.__BR_GLOBAL_LUXURY_V1__) return;
+  window.__BR_GLOBAL_LUXURY_V1__ = true;
+
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || window.matchMedia("(pointer: coarse)").matches) return;
+
+  let scheduled = false;
+  let latestX = 0;
+  let latestY = 0;
+
+  window.addEventListener("pointermove", (event) => {
+    latestX = (event.clientX / window.innerWidth) * 100;
+    latestY = (event.clientY / window.innerHeight) * 100;
+
+    if (scheduled) return;
+    scheduled = true;
+
+    requestAnimationFrame(() => {
+      document.documentElement.style.setProperty(
+        "--brx-mouse-x", latestX + "%"
+      );
+      document.documentElement.style.setProperty(
+        "--brx-mouse-y", latestY + "%"
+      );
+      scheduled = false;
+    });
+  }, { passive: true });
+})();
+</script>
+
+<!-- BLACK_ROSE_PERFORMANCE_VISIBILITY_V1 -->
+<script>
+(function () {
+    if (window.__brPerformanceVisibilityV1) return;
+    window.__brPerformanceVisibilityV1 = true;
+
+    function updateVisibility() {
+        document.documentElement.classList.toggle(
+            "br-page-hidden",
+            document.hidden
+        );
+    }
+
+    document.addEventListener("visibilitychange", updateVisibility, {
+        passive: true
+    });
+
+    updateVisibility();
+})();
+</script>
+<script id="BLACK_ROSE_HERO_ORBITAL_SPHERE_V1">
+(function () {
+    function installOrb() {
+        const stage = document.getElementById("roseStage");
+        if (!stage || stage.querySelector(".br-hero-orb")) return;
+
+        const orb = document.createElement("div");
+        orb.className = "br-hero-orb";
+        orb.setAttribute("aria-hidden", "true");
+        orb.innerHTML =
+            '<div class="orb-halo"></div>' +
+            '<div class="orb-core"></div>' +
+            '<div class="orb-ring ring-a"></div>' +
+            '<div class="orb-ring ring-b"></div>' +
+            '<div class="orb-ring ring-c"></div>' +
+            '<div class="orb-ring ring-d"></div>' +
+            '<span class="orb-node"></span>' +
+            '<span class="orb-node node-two"></span>' +
+            '<span class="orb-node node-three"></span>';
+
+        stage.appendChild(orb);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", installOrb, { once: true });
+    } else {
+        installOrb();
+    }
+})();
+</script>
+<script id="BLACK_ROSE_MONOCHROME_SUN_WEBGL_V1">
+(function(){
+  const orb=document.querySelector("#roseStage .br-hero-orb");
+  if(!orb)return;
+
+  let canvas=orb.querySelector("#br-mono-sun-canvas");
+  if(!canvas){
+    canvas=document.createElement("canvas");
+    canvas.id="br-mono-sun-canvas";
+    canvas.setAttribute("aria-hidden","true");
+    orb.appendChild(canvas);
+  }
+
+  canvas.style.cssText="position:absolute;inset:-12%;width:124%;height:124%;display:block;z-index:3;pointer-events:none";
+
+  function start(){
+    if(!window.THREE || canvas.dataset.started==="yes")return;
+    canvas.dataset.started="yes";
+
+    try{
+      const T=window.THREE;
+      const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+      renderer.setClearColor(0,0);
+
+      const scene=new T.Scene();
+      const camera=new T.PerspectiveCamera(35,1,.1,100);
+      camera.position.z=4.2;
+
+      const material=new T.ShaderMaterial({
+        uniforms:{uTime:{value:0}},
+        vertexShader:`
+          varying vec3 vP;
+          varying vec3 vN;
+          void main(){
+            vP=position;
+            vN=normalize(normalMatrix*normal);
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          }
+        `,
+        fragmentShader:`
+          precision highp float;
+          uniform float uTime;
+          varying vec3 vP;
+          varying vec3 vN;
+
+          float h(vec3 p){
+            p=fract(p*.3183+vec3(.1,.2,.3));
+            p*=17.;
+            return fract(p.x*p.y*p.z*(p.x+p.y+p.z));
+          }
+
+          float n(vec3 p){
+            vec3 i=floor(p),f=fract(p);
+            f=f*f*(3.-2.*f);
+            return mix(
+              mix(mix(h(i),h(i+vec3(1,0,0)),f.x),
+                  mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
+              mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),
+                  mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);
+          }
+
+          void main(){
+            vec3 p=normalize(vP);
+            float t=uTime*.08;
+            float a=n(p*6.+vec3(t,-t*.7,t*.4));
+            float b=n(p*15.+vec3(-t,t*.5,t));
+            float c=n(p*30.+vec3(t*.4,t,-t*.5));
+            float plasma=a*.55+b*.3+c*.15;
+            float spots=smoothstep(.64,.8,n(p*8.+vec3(2.,t*.3,1.)));
+            float value=mix(.025,.98,smoothstep(.32,.76,plasma));
+            value=mix(value,.004,spots*.8);
+            float rim=pow(1.-max(dot(normalize(vN),vec3(0,0,1)),0.),2.);
+            value=clamp(value+rim*.12,.008,1.);
+            gl_FragColor=vec4(vec3(value),1.);
+          }
+        `
+      });
+
+      const sun=new T.Mesh(new T.SphereGeometry(1,128,96),material);
+      scene.add(sun);
+
+      const glow=new T.Mesh(
+        new T.SphereGeometry(1.13,96,64),
+        new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.09,side:T.BackSide})
+      );
+      scene.add(glow);
+
+      function resize(){
+        const w=Math.max(1,canvas.clientWidth);
+        const h=Math.max(1,canvas.clientHeight);
+        renderer.setSize(w,h,false);
+        camera.aspect=w/h;
+        camera.updateProjectionMatrix();
+      }
+
+      new ResizeObserver(resize).observe(orb);
+      resize();
+
+      let visible=!document.hidden;
+      document.addEventListener("visibilitychange",()=>visible=!document.hidden);
+
+      function draw(ms){
+        requestAnimationFrame(draw);
+        if(!visible)return;
+        const t=ms*.001;
+        material.uniforms.uTime.value=t;
+        sun.rotation.y=t*.035;
+        sun.rotation.x=Math.sin(t*.12)*.035;
+        glow.rotation.y=-t*.018;
+        renderer.render(scene,camera);
+      }
+      requestAnimationFrame(draw);
+      console.log("BLACK ROSE: WebGL Sun started");
+    }catch(e){
+      canvas.dataset.started="error";
+      console.error("BLACK ROSE WebGL:",e);
+    }
+  }
+
+  function load(index){
+    if(window.THREE){start();return;}
+    const sources=[
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js",
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+      "https://unpkg.com/three@0.160.0/build/three.min.js"
+    ];
+    if(index>=sources.length){
+      console.error("BLACK ROSE: All Three.js sources failed.");
+      return;
+    }
+    const script=document.createElement("script");
+    script.src=sources[index];
+    script.onload=()=>window.THREE?start():load(index+1);
+    script.onerror=()=>load(index+1);
+    document.head.appendChild(script);
+  }
+
+  load(0);
+})();
+</script>
+<style id="BLACK_ROSE_GRASS_ORB_V2">
+#roseStage .br-hero-orb #br-grass-orb-canvas {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  display:block !important;
+  z-index:2 !important;
+  pointer-events:none !important;
+}
+#roseStage #br-mono-sun-canvas {
+  display:none !important;
+}
+#roseStage .br-hero-orb .orb-core {
+  opacity:.35 !important;
+}
+</style>
+<script id="BLACK_ROSE_GRASS_ORB_V2">
+(function(){
+  if(window.__BR_GRASS_V2_STARTED)return;
+  window.__BR_GRASS_V2_STARTED=true;
+
+  function init(){
+    const orb=document.querySelector("#roseStage .br-hero-orb");
+    if(!orb){
+      console.warn("BLACK ROSE: Hero orb not found.");
+      return;
+    }
+
+    document.querySelectorAll("#br-mono-sun-canvas").forEach(c=>c.remove());
+
+    let canvas=document.getElementById("br-grass-orb-canvas");
+    if(canvas)canvas.remove();
+
+    canvas=document.createElement("canvas");
+    canvas.id="br-grass-orb-canvas";
+    canvas.setAttribute("aria-hidden","true");
+    orb.appendChild(canvas);
+
+    canvas.style.cssText=
+      "position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none";
+
+    function loadThree(){
+      if(window.THREE){start();return;}
+
+      const urls=[
+        "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js",
+        "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+        "https://unpkg.com/three@0.160.0/build/three.min.js"
+      ];
+      let index=0;
+
+      function next(){
+        if(window.THREE){start();return;}
+        if(index>=urls.length){
+          console.error("BLACK ROSE: Could not load Three.js.");
+          return;
+        }
+        const tag=document.createElement("script");
+        tag.src=urls[index++];
+        tag.onload=()=>window.THREE?start():next();
+        tag.onerror=next;
+        document.head.appendChild(tag);
+      }
+      next();
+    }
+
+    function start(){
+      if(canvas.dataset.started==="yes")return;
+
+      try{
+        const T=window.THREE;
+        const renderer=new T.WebGLRenderer({
+          canvas:canvas,
+          alpha:true,
+          antialias:true,
+          powerPreference:"high-performance"
+        });
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+        renderer.setClearColor(0x000000,0);
+
+        const scene=new T.Scene();
+        const camera=new T.PerspectiveCamera(35,1,.1,100);
+        camera.position.z=4.1;
+
+        const sphere=new T.Group();
+        scene.add(sphere);
+
+        const base=new T.Mesh(
+          new T.SphereGeometry(.89,64,48),
+          new T.MeshStandardMaterial({
+            color:0x102315,
+            roughness:1
+          })
+        );
+        sphere.add(base);
+
+        const count=6500;
+        const segments=3;
+        const positions=[];
+        const bends=[];
+        const phases=[];
+        const heights=[];
+        const colors=[];
+        const indices=[];
+
+        const dark=new T.Color(0x173b20);
+        const green=new T.Color(0x579b3e);
+        const light=new T.Color(0xc5e99a);
+
+        for(let i=0;i<count;i++){
+          const y=1-2*(i+.5)/count;
+          const r=Math.sqrt(1-y*y);
+          const angle=i*2.3999632297;
+
+          const normal=new T.Vector3(
+            Math.cos(angle)*r,y,Math.sin(angle)*r
+          ).normalize();
+
+          const tangent=new T.Vector3(
+            -Math.sin(angle),0,Math.cos(angle)
+          ).normalize();
+
+          const bitangent=new T.Vector3()
+            .crossVectors(normal,tangent).normalize();
+
+          const a=Math.random()*Math.PI*2;
+          const side=new T.Vector3()
+            .addScaledVector(tangent,Math.cos(a))
+            .addScaledVector(bitangent,Math.sin(a))
+            .normalize();
+
+          const height=.075+Math.random()*.15;
+          const width=.006+Math.random()*.008;
+          const phase=Math.random()*6.28318;
+          const bend=side.clone().multiplyScalar(.035+Math.random()*.065);
+          const lean=side.clone().multiplyScalar(height*.2);
+          const root=normal.clone().multiplyScalar(.885);
+          const baseIndex=positions.length/3;
+
+          for(let j=0;j<=segments;j++){
+            const t=j/segments;
+            const center=root.clone()
+              .addScaledVector(normal,height*t)
+              .addScaledVector(lean,t*t);
+
+            const w=width*(1-t);
+
+            for(let k=0;k<2;k++){
+              const p=center.clone().addScaledVector(
+                tangent,k===0?-w:w
+              );
+
+              positions.push(p.x,p.y,p.z);
+              bends.push(bend.x,bend.y,bend.z);
+              phases.push(phase);
+              heights.push(t);
+
+              const col=new T.Color();
+              if(t<.7)col.copy(dark).lerp(green,t/.7);
+              else col.copy(green).lerp(light,(t-.7)/.3);
+
+              const shade=.8+Math.random()*.25;
+              colors.push(col.r*shade,col.g*shade,col.b*shade);
+            }
+          }
+
+          for(let j=0;j<segments;j++){
+            const q=baseIndex+j*2;
+            indices.push(q,q+1,q+2,q+1,q+3,q+2);
+          }
+        }
+
+        const geometry=new T.BufferGeometry();
+        geometry.setAttribute(
+          "position",new T.Float32BufferAttribute(positions,3)
+        );
+        geometry.setAttribute(
+          "aBend",new T.Float32BufferAttribute(bends,3)
+        );
+        geometry.setAttribute(
+          "aPhase",new T.Float32BufferAttribute(phases,1)
+        );
+        geometry.setAttribute(
+          "aHeight",new T.Float32BufferAttribute(heights,1)
+        );
+        geometry.setAttribute(
+          "color",new T.Float32BufferAttribute(colors,3)
+        );
+        geometry.setIndex(indices);
+        geometry.computeVertexNormals();
+
+        const material=new T.ShaderMaterial({
+          uniforms:{uTime:{value:0}},
+          vertexShader:`
+            uniform float uTime;
+            attribute vec3 aBend;
+            attribute float aPhase;
+            attribute float aHeight;
+            attribute vec3 color;
+            varying vec3 vColor;
+            varying float vShade;
+
+            void main(){
+              vec3 p=position;
+              float wind=sin(uTime*1.4+aPhase+p.y*5.0);
+              float gust=sin(uTime*.55+aPhase*.25);
+              p+=aBend*(wind*.65+gust*.35)*aHeight*aHeight*2.0;
+              vColor=color;
+              vec3 n=normalize(normalMatrix*normal);
+              vShade=.78+.22*max(n.y,0.0);
+              gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
+            }
+          `,
+          fragmentShader:`
+            varying vec3 vColor;
+            varying float vShade;
+            void main(){
+              gl_FragColor=vec4(vColor*vShade,1.0);
+            }
+          `,
+          side:T.DoubleSide
+        });
+
+        sphere.add(new T.Mesh(geometry,material));
+
+        scene.add(new T.AmbientLight(0xffffff,.8));
+
+        const key=new T.DirectionalLight(0xe4ffd8,2.0);
+        key.position.set(-2,3,4);
+        scene.add(key);
+
+        const rim=new T.PointLight(0x83c878,1.2,8);
+        rim.position.set(2,-1,2);
+        scene.add(rim);
+
+        function resize(){
+          const w=Math.max(1,orb.clientWidth);
+          const h=Math.max(1,orb.clientHeight);
+          renderer.setSize(w,h,false);
+          camera.aspect=w/h;
+          camera.updateProjectionMatrix();
+        }
+
+        if(window.ResizeObserver){
+          new ResizeObserver(resize).observe(orb);
+        }else{
+          window.addEventListener("resize",resize);
+        }
+        resize();
+
+        let visible=!document.hidden;
+        document.addEventListener("visibilitychange",()=>{
+          visible=!document.hidden;
+        });
+
+        canvas.dataset.started="yes";
+        canvas.dataset.engine="three.js";
+
+        function animate(ms){
+          requestAnimationFrame(animate);
+          if(!visible)return;
+
+          const t=ms*.001;
+          material.uniforms.uTime.value=t;
+          sphere.rotation.y=t*.045;
+          sphere.rotation.x=Math.sin(t*.12)*.02;
+          renderer.render(scene,camera);
+        }
+
+        requestAnimationFrame(animate);
+        console.log("BLACK ROSE: Grass orb animation started.");
+      }catch(error){
+        canvas.dataset.started="error";
+        console.error("BLACK ROSE Grass Orb:",error);
+      }
+    }
+
+    loadThree();
+  }
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",init,{once:true});
+  }else{
+    init();
+  }
+})();
+</script>
+<style id="BLACK_ROSE_ELECTRIC_ROOTS_V1">
+#roseStage .br-hero-orb {
+  position:relative;
+}
+#roseStage #br-electric-roots-canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:4;
+  pointer-events:none;
+}
+</style>
+<script id="BLACK_ROSE_ELECTRIC_ROOTS_V1">
+(function(){
+  function init(){
+    const orb=document.querySelector("#roseStage .br-hero-orb");
+    if(!orb || document.getElementById("br-electric-roots-canvas"))return;
+
+    const canvas=document.createElement("canvas");
+    canvas.id="br-electric-roots-canvas";
+    orb.appendChild(canvas);
+
+    const ctx=canvas.getContext("2d");
+    if(!ctx)return;
+
+    let w=0,h=0,dpr=1,paths=[],pulses=[];
+    let seed=8127;
+
+    function rand(){
+      seed=(seed*1664525+1013904223)>>>0;
+      return seed/4294967296;
+    }
+
+    function resize(){
+      const r=orb.getBoundingClientRect();
+      w=Math.max(1,r.width);
+      h=Math.max(1,r.height);
+      dpr=Math.min(devicePixelRatio||1,1.5);
+      canvas.width=Math.round(w*dpr);
+      canvas.height=Math.round(h*dpr);
+      canvas.style.width=w+"px";
+      canvas.style.height=h+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      build();
+    }
+
+    function build(){
+      paths=[];
+      pulses=[];
+      const cx=w/2,cy=h/2;
+      const radius=Math.min(w,h)*.365;
+      if(radius<10)return;
+
+      function branch(x,y,angle,length,depth){
+        if(depth<=0 || length<5)return;
+
+        const points=[{x,y}];
+        let px=x,py=y,a=angle;
+        const steps=7;
+
+        for(let i=1;i<=steps;i++){
+          a+=(rand()-.5)*.24;
+          px+=Math.cos(a)*length/steps;
+          py+=Math.sin(a)*length/steps;
+          points.push({x:px,y:py});
+        }
+
+        paths.push({points,depth});
+
+        if(depth>1){
+          const end=points[points.length-1];
+          const split=rand()>.25?2:1;
+          for(let j=0;j<split;j++){
+            const offset=(rand()-.5)*1.15;
+            branch(end.x,end.y,a+offset,length*(.55+rand()*.12),depth-1);
+          }
+        }
+      }
+
+      for(let i=0;i<15;i++){
+        const a=rand()*Math.PI*2;
+        const startRadius=radius*(.12+rand()*.63);
+        const x=cx+Math.cos(a)*startRadius;
+        const y=cy+Math.sin(a)*startRadius;
+        const outward=Math.atan2(y-cy,x-cx);
+        branch(x,y,outward+(rand()-.5)*1.2,radius*(.22+rand()*.27),4);
+      }
+
+      paths.forEach((p,index)=>{
+        if(p.points.length>2){
+          pulses.push({
+            path:p,
+            progress:rand(),
+            speed:.12+rand()*.17,
+            size:1.2+rand()*1.8
+          });
+        }
+      });
+    }
+
+    function draw(ms){
+      requestAnimationFrame(draw);
+      const t=ms*.001;
+      ctx.clearRect(0,0,w,h);
+
+      const cx=w/2,cy=h/2;
+      const radius=Math.min(w,h)*.365;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx,cy,radius,0,Math.PI*2);
+      ctx.clip();
+
+      const shade=ctx.createRadialGradient(
+        cx-radius*.3,cy-radius*.4,2,cx,cy,radius
+      );
+      shade.addColorStop(0,"rgba(255,255,255,.025)");
+      shade.addColorStop(.7,"rgba(0,0,0,.03)");
+      shade.addColorStop(1,"rgba(0,0,0,.55)");
+      ctx.fillStyle=shade;
+      ctx.fillRect(cx-radius,cy-radius,radius*2,radius*2);
+
+      paths.forEach((p,index)=>{
+        const pts=p.points;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x,pts[0].y);
+        for(let i=1;i<pts.length;i++){
+          ctx.lineTo(pts[i].x,pts[i].y);
+        }
+        ctx.lineCap="round";
+        ctx.lineJoin="round";
+        ctx.strokeStyle="rgba(215,235,224,.78)";
+        ctx.lineWidth=p.depth===4?1.8:p.depth===3?1.25:.75;
+        ctx.shadowColor="#eafff3";
+        ctx.shadowBlur=5;
+        ctx.stroke();
+        ctx.shadowBlur=0;
+
+        const end=pts[pts.length-1];
+        ctx.beginPath();
+        ctx.arc(end.x,end.y,p.depth===4?2:1.1,0,Math.PI*2);
+        ctx.fillStyle="rgba(245,255,250,.9)";
+        ctx.fill();
+      });
+
+      pulses.forEach(p=>{
+        p.progress=(p.progress+p.speed*.016)%1;
+        const pts=p.path.points;
+        const position=p.progress*(pts.length-1);
+        const index=Math.min(pts.length-2,Math.floor(position));
+        const f=position-index;
+        const a=pts[index],b=pts[index+1];
+        const x=a.x+(b.x-a.x)*f;
+        const y=a.y+(b.y-a.y)*f;
+
+        ctx.beginPath();
+        ctx.arc(x,y,p.size+Math.sin(t*5+p.progress*10)*.45,0,Math.PI*2);
+        ctx.fillStyle="rgba(255,255,255,.98)";
+        ctx.shadowColor="#dffff0";
+        ctx.shadowBlur=12;
+        ctx.fill();
+        ctx.shadowBlur=0;
+      });
+
+      ctx.restore();
+    }
+
+    if(window.ResizeObserver){
+      new ResizeObserver(resize).observe(orb);
+    }else{
+      window.addEventListener("resize",resize);
+    }
+
+    resize();
+    requestAnimationFrame(draw);
+    console.log("BLACK ROSE: Electric roots activated.");
+  }
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",init,{once:true});
+  }else{
+    init();
+  }
+})();
+</script>
+<script id="BLACK_ROSE_GRASS_ORBITAL_ART_V1">
+(() => {
+  function buildGrassOrb() {
+    const stage = document.getElementById("roseStage");
+    if (!stage || document.getElementById("br-grass-orb-new")) return;
+
+    document.querySelectorAll(
+      "#roseStage .br-hero-orb, #roseStage #br-grass-orb-canvas, #roseStage #br-electric-roots-canvas, #roseStage #br-mono-sun-canvas"
+    ).forEach(el => el.remove());
+
+    const orb = document.createElement("div");
+    orb.id = "br-grass-orb-new";
+    orb.setAttribute("aria-hidden", "true");
+    orb.innerHTML =
+      '<div class="grass-center-glow"></div>' +
+      '<i class="grass-ring"></i>'.repeat(6);
+
+    stage.appendChild(orb);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildGrassOrb, {once:true});
+  } else {
+    buildGrassOrb();
+  }
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
